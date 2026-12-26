@@ -3,7 +3,8 @@ import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {ct,keys,pulmonaryNormals,geometry,soften,palette,epicardial} from './src/geometry.js'
+import {keys,epicardial} from './src/geometry.js'
+import {shell,shells} from './src/shells.js'
 import terms from './translations/anatomy.json' with {type:'json'}
 
 globalThis.FileReader=class {
@@ -19,16 +20,29 @@ const groups=['Chambers and inlets','Arteries','Veins','Coronary branches'].map(
  return group
 })
 function add(g,k,part,basis,color){
- const o=new T.Mesh(g.scale(.001,.001,.001),new T.MeshStandardMaterial({color,roughness:.83,side:T.DoubleSide}))
+ const o=new T.Mesh(g.scale(.001,.001,.001),new T.MeshStandardMaterial({color,vertexColors:!!g.attributes.color,roughness:.83,side:T.DoubleSide}))
  o.name=terms[k].en+' · '+part
  o.userData={structure:k,part,basis}
  groups[typeof part==='string'?3:part<25?0:part<30?1:2].add(o)
 }
-const align=pulmonaryNormals()
-for(const p of ct.parts){
- const i=p.id,k=keys[i]
- if(i>4&&i<18||i>=100)continue
- add(align(p,soften(geometry(p))),k,i,i<25?'CT surface':'Illustrative vessel',palette[k]??0xb9595a)
+const part=shells.exterior,whole=shell(part),byPart=new Map()
+for(let i=0;i<part.f.length;i+=3){
+ const [a,b,c]=part.f.slice(i,i+3)
+ const id=part.id[b]===part.id[c]?part.id[b]:part.id[a]
+ if(!byPart.has(id))byPart.set(id,[])
+ byPart.get(id).push(a,b,c)
+}
+// Split only the material groups. Matching points keep the same shading and positions.
+for(const [id,faces] of byPart){
+ const index=new Map(),g=new T.BufferGeometry()
+ for(const v of faces)if(!index.has(v))index.set(v,index.size)
+ g.setIndex(faces.map(i=>index.get(i)))
+ for(const name of ['position','normal','color']){
+  const a=new T.BufferAttribute(new Float32Array(index.size*3),3)
+  for(const [src,dest] of index)a.copyAt(dest,whole.attributes[name],src)
+  g.setAttribute(name,a)
+ }
+ add(g,keys[id],id,id<25?'Smoothed CT wall':'Illustrative vessel joined to CT wall',0xffffff)
 }
 for(const [i,{g,id}] of epicardial().entries())add(g,id,'C'+(i+1),'Illustrative coronary course',0xf88a65)
 const data=await new GLTFExporter().parseAsync(scene,{binary:true})
@@ -40,6 +54,21 @@ for(const obj of all){
  assert(obj.isMesh&&obj.geometry.index.count>0)
  for(const attr of ['position','normal'])assert(obj.geometry.attributes[attr].array.every(Number.isFinite))
 }
+const coords=new Map(),edges=new Map()
+for(const o of loaded.scene.children.slice(0,3).flatMap(g=>g.children)){
+ const p=o.geometry.attributes.position,f=o.geometry.index.array
+ const ids=Array.from({length:p.count},(_,i)=>{
+  const key=[p.getX(i),p.getY(i),p.getZ(i)].join(',')
+  if(!coords.has(key))coords.set(key,coords.size)
+  return coords.get(key)
+ })
+ for(let i=0;i<f.length;i+=3)for(let k=0;k<3;k++){
+  const a=ids[f[i+k]],b=ids[f[i+(k+1)%3]],key=Math.min(a,b)*1000000+Math.max(a,b)
+  edges.set(key,(edges.get(key)??0)+1)
+ }
+}
+assert.equal(coords.size,part.id.length)
+assert([...edges.values()].every(n=>n===2))
 await mkdir('outputs',{recursive:true})
 await writeFile('outputs/Heartbeat.glb',Buffer.from(data))
 console.log('Verified GLB round trip',all.length,'meshes,',data.byteLength,'bytes')

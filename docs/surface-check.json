@@ -1,0 +1,204 @@
+{
+  "times": [
+    0,
+    45,
+    125,
+    161,
+    205,
+    230,
+    330,
+    460,
+    495,
+    540,
+    654,
+    780,
+    800
+  ],
+  "units": "ms, mm²",
+  "surfaces": {
+    "exterior": {
+      "vertices": 51473,
+      "faces": 102998,
+      "edges": 154497,
+      "irregular": 0,
+      "minArea": 0.02103721093306382
+    },
+    "backing": {
+      "vertices": 16002,
+      "faces": 32000,
+      "edges": 48000,
+      "irregular": 0,
+      "minArea": 0.044621516802437894
+    },
+    "four": {
+      "vertices": 36002,
+      "faces": 72000,
+      "edges": 108000,
+      "irregular": 0,
+      "minArea": 0.006891261487489031
+    },
+    "short": {
+      "vertices": 23002,
+      "faces": 46000,
+      "edges": 69000,
+      "irregular": 0,
+      "minArea": 0.007364260209756111
+    }
+  },
+  "coronary": [
+    {
+      "vertices": 1332,
+      "faces": 2660,
+      "edges": 3990,
+      "irregular": 0,
+      "minArea": 0.032253014503289525
+    },
+    {
+      "vertices": 324,
+      "faces": 644,
+      "edges": 966,
+      "irregular": 0,
+      "minArea": 0.0021365037937514063
+    },
+    {
+      "vertices": 338,
+      "faces": 672,
+      "edges": 1008,
+      "irregular": 0,
+      "minArea": 0.002113876158745155
+    },
+    {
+      "vertices": 506,
+      "faces": 1008,
+      "edges": 1512,
+      "irregular": 0,
+      "minArea": 0.0021882303192458778
+    },
+    {
+      "vertices": 352,
+      "faces": 700,
+      "edges": 1050,
+      "irregular": 0,
+      "minArea": 0.0022217415699150164
+    },
+    {
+      "vertices": 240,
+      "faces": 476,
+      "edges": 714,
+      "irregular": 0,
+      "minArea": 0.002305159140489673
+    },
+    {
+      "vertices": 338,
+      "faces": 672,
+      "edges": 1008,
+      "irregular": 0,
+      "minArea": 0.002210643612803795
+    },
+    {
+      "vertices": 408,
+      "faces": 812,
+      "edges": 1218,
+      "irregular": 0,
+      "minArea": 0.002224584227534356
+    },
+    {
+      "vertices": 436,
+      "faces": 868,
+      "edges": 1302,
+      "irregular": 0,
+      "minArea": 0.002324299982357578
+    },
+    {
+      "vertices": 282,
+      "faces": 560,
+      "edges": 840,
+      "irregular": 0,
+      "minArea": 0.0023374379722861786
+    },
+    {
+      "vertices": 884,
+      "faces": 1764,
+      "edges": 2646,
+      "irregular": 0,
+      "minArea": 0.053402864184321566
+    },
+    {
+      "vertices": 422,
+      "faces": 840,
+      "edges": 1260,
+      "irregular": 0,
+      "minArea": 0.0026193230823865284
+    },
+    {
+      "vertices": 408,
+      "faces": 812,
+      "edges": 1218,
+      "irregular": 0,
+      "minArea": 0.002641722472971501
+    },
+    {
+      "vertices": 380,
+      "faces": 756,
+      "edges": 1134,
+      "irregular": 0,
+      "minArea": 0.0028718684110379234
+    },
+    {
+      "vertices": 282,
+      "faces": 560,
+      "edges": 840,
+      "irregular": 0,
+      "minArea": 0.0033085154521981476
+    },
+    {
+      "vertices": 240,
+      "faces": 476,
+      "edges": 714,
+      "irregular": 0,
+      "minArea": 0.002778937269274728
+    },
+    {
+      "vertices": 380,
+      "faces": 756,
+      "edges": 1134,
+      "irregular": 0,
+      "minArea": 0.0027025898657681152
+    },
+    {
+      "vertices": 1010,
+      "faces": 2016,
+      "edges": 3024,
+      "irregular": 0,
+      "minArea": 0.007766950457936976
+    },
+    {
+      "vertices": 408,
+      "faces": 812,
+      "edges": 1218,
+      "irregular": 0,
+      "minArea": 0.002763168506464439
+    },
+    {
+      "vertices": 254,
+      "faces": 504,
+      "edges": 756,
+      "irregular": 0,
+      "minArea": 0.0027367672302247236
+    },
+    {
+      "vertices": 436,
+      "faces": 868,
+      "edges": 1302,
+      "irregular": 0,
+      "minArea": 0.0030205220938198645
+    },
+    {
+      "vertices": 268,
+      "faces": 532,
+      "edges": 798,
+      "irregular": 0,
+      "minArea": 0.0027828103596604114
+    }
+  ]
+}

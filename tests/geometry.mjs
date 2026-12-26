@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import {ct,epicardial} from '../src/geometry.js'
+import original from '../models/ct.json' with {type:'json'}
+ct.parts=[...original.parts,...ct.parts]
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const eps=1e-7;const triangles=(p)=>{const read=i=>p.p.slice(i*3,i*3+3),ts=[];for(let i=0;i<p.f.length;i+=3){const t=p.f.slice(i,i+3).map(read);const min=t[0].map((_,i)=>Math.min(...t.map(v=>v[i]))),max=t[0].map((_,i)=>Math.max(...t.map(v=>v[i])));ts.push({t,min,max})}return ts}
 function crosses(a,b){const v=sub(b[1],b[0]),w=sub(b[2],b[0]);return a.some((start,i)=>{const d=sub(a[(i+1)%3],start),p=cross(d,w),det=dot(v,p);if(Math.abs(det)<1e-12)return false;const r=sub(start,b[0]),q=cross(r,v),u=dot(r,p)/det,j=dot(d,q)/det,k=dot(w,q)/det;return k>eps&&k<1-eps&&u>eps&&j>eps&&u+j<1-eps})}

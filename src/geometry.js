@@ -1,26 +1,37 @@
 import * as T from 'three'
-import ct from '../models/ct.json' with {type:'json'}
+import ct from '../models/landmarks.json' with {type:'json'}
 import vessels from '../models/vessels.json' with {type:'json'}
 import coronary from '../models/coronary.json' with {type:'json'}
 export function epicardial(){
  return coronary.map(({id,points,r,tip})=>{
   const path=points.map(V)
-  if(r>1)path.unshift(path[0].clone().add(V([0,2,-5])),path[0].clone().add(V([0,1.3,-1.7])))
   const c=new T.CatmullRomCurve3(path)
-  const n=points.length,g=new T.TubeGeometry(c,n,1,10),p=g.attributes.position
+  const n=points.length,radial=14
+  const frames=c.computeFrenetFrames(n,false)
+  const p=[],f=[]
   for(let i=0;i<=n;i++){
-   const base=c.getPointAt(i/n),scale=r+(tip-r)*i/n
-   for(let j=0;j<=10;j++){
-    const index=i*11+j
-    const pos=new T.Vector3().fromBufferAttribute(p,index).sub(base).multiplyScalar(scale).add(base)
-    p.setXYZ(index,pos.x,pos.y,pos.z)
+   const center=c.getPointAt(i/n),scale=r+(tip-r)*i/n
+   for(let j=0;j<radial;j++){
+    const angle=j*2*Math.PI/radial
+    p.push(...center.clone().addScaledVector(frames.normals[i],scale*Math.cos(angle)).addScaledVector(frames.binormals[i],scale*Math.sin(angle)).toArray())
+    const a=i*radial+j,b=i*radial+(j+1)%radial
+    if(i<n)f.push(a,b,a+radial,b,b+radial,a+radial)
    }
   }
-  g.computeVertexNormals()
+  for(const end of [0,n]){
+   const k=p.length/3,sign=end?1:-1
+   p.push(...c.getPointAt(end/n).addScaledVector(frames.tangents[end],sign*(end?tip:r)*.56).toArray())
+   for(let j=0;j<radial;j++){
+    const a=end*radial+j,b=end*radial+(j+1)%radial
+    if(end)f.push(a,b,k)
+    else f.push(b,a,k)
+   }
+  }
+  const g=geometry({p,f})
   return {id,g,anchor:c.getPointAt(.48)}
  })
 }
-ct.parts.push(...vessels.parts)
+ct.parts=vessels.parts
 Object.assign(ct.centers,vessels.centers)
 ct.paths=vessels.paths
 import guide from '../models/guide.json' with {type:'json'}
@@ -93,7 +104,8 @@ export function deform(p,empty,atrial){
  const offset=p.clone().sub(base),height=offset.dot(up)
  const d=Math.min(...rings.map(c=>c.distanceTo(p)))
  const x=clamp((d-18)/20),protect=x*x*(3-2*x)
- const weight=protect*(.125*empty*clamp((-height-8)/36)+.11*atrial*clamp((height-5)/24))
+ const x2=clamp((p.y-34)/23)
+ const weight=(1-x2*x2*(3-2*x2))*protect*(.125*empty*clamp((-height-8)/36)+.11*atrial*clamp((height-5)/24))
  const radial=offset.addScaledVector(up,-height)
  return p.clone().addScaledVector(radial,-weight)
 }

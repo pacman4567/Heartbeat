@@ -12,6 +12,8 @@ Open `outputs/Heartbeat.html` in a browser with WebGL 2. The viewer runs offline
 - Open **Structures** and search for “aortic valve”. Drag the ECG cursor from 205 to 330 ms to see the valve open in this example. The pressure and electrical traces share the time cursor.
 - Select the canvas and use the arrow keys to rotate, Shift and arrows to pan, + or − to zoom, Home to reset and Space to play or pause.
 
+[Vessel junctions](docs/junctions.png) · [Chamber inlet](docs/inlet.png) · [Posterior surface in the coronary view](docs/back.png)
+
 The static file `outputs/Heartbeat.glb` uses metres. Its four groups separate chambers and inlets, arteries, veins and illustrative coronary branches. The interactive sections, moving valves and timing controls are part of the HTML viewer.
 
 ## Build from source
@@ -31,6 +33,21 @@ The build produces `dist/index.html` and an identical `outputs/Heartbeat.html`. 
 
 ### Optional geometry preparation
 
-`npm run guide` regenerates the Forma annulus used for the four valve guides. To regenerate the teaching vessels from the included CT landmarks, install `preparation/requirements.txt` in a Python 3.12 environment. Run `python preparation/extended.py` followed by `python preparation/coronary.py`, then rebuild and retest. The separate `preparation/convert.py` downloads the original case when needed and replaces the CT mesh and landmarks. Use a separate working copy for that step.
+`npm run guide` regenerates the Forma annulus used for the four valve guides. To regenerate the surfaces, use a separate working copy with Node dependencies installed and Python 3.12. The conversion downloads the original archive if absent, checks its checksum and creates the CT caches in `raw/`. The scripts replace the derived assets.
+
+```sh
+python -m pip install -r preparation/requirements.txt
+python preparation/convert.py
+python preparation/extended.py
+python preparation/skin.py
+python preparation/fuse.py tubes walls backing exterior four short
+python preparation/coronary.py
+npm run build
+npm run geometry
+npm run model
+npm test
+```
+
+The exterior uses a single connected surface with shared vertices at vessel junctions. The two section meshes include their cut faces. The four-chamber view shows a short recessed inlet. The coronary view uses a closed backing so hiding the large vessels leaves the wall intact. The GLB preserves the exterior shading across its selectable parts.
 
 Chamber surfaces come from Rodero et al., CT case 18. The vessel courses, valve leaflets, electrical paths, flow arrows and motion are educational approximations. The viewer has no clinical validation.

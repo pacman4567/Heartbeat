@@ -6,7 +6,7 @@ Pac-Man created this edition of the interactive viewer.
 
 Cristobal Rodero, Marina Strocchi, Maciej Marciniak, Stefano Longobardi, John Whitaker, Mark D. O’Neill, Karli Gillette, Christoph Augustin, Gernot Plank, Edward J. Vigmond, Pablo Lamata and Steven A. Niederer. *Virtual cohort of adult healthy four-chamber heart meshes from CT images* (2021). [Zenodo](https://doi.org/10.5281/zenodo.4590294) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The source archive for case 18 is `18.tar.gz`. Its published MD5 is `004856c5ebb3f150a87147370b348d6c`. The project redistributes derived surfaces after reorientation, extraction, simplification and sectioning. The raw archive is omitted.
+The source archive for case 18 is `18.tar.gz`. Its published MD5 is `004856c5ebb3f150a87147370b348d6c`. The project redistributes derived surfaces after reorientation, extraction, simplification, volumetric resampling, smoothing, vessel reconstruction and sectioning. The raw archive is omitted.
 
 ## Illustrations and references
 

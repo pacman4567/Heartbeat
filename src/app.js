@@ -189,7 +189,7 @@ function resize(){document.body.classList.toggle('large',parseFloat(getComputedS
 new ResizeObserver(resize).observe(stage);new ResizeObserver(resize).observe($('phase'));document.fonts.ready.then(resize)
 function frame(now){
  if(playing&&last)t=(t+Math.min(now-last,100)*+$('speed').value)%800;last=now
- if(dirty||playing&&now-lastRender>33){
+ if(dirty||playing&&now-lastRender>12){
   const s=physiology(t);lastRender=now
   $('layers').hidden=mode!=='vessels'||!model
   if(model){Object.assign(model.state,{...camera,mode,id,layer});model.render({...s,t,flow});const normal=model.orientation();if(normal){$('r').textContent=tr(normal[0]>=0?'right':'left');$('l').textContent=tr(normal[0]>=0?'left':'right');$('orient').hidden=false}}

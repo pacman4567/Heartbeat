@@ -1,10 +1,10 @@
 import * as T from 'three'
 import {ct,V,pt,keys,valveIds,local,geometry,annulus,leaflet,chordPoint,valveGeometry,morph,deform} from './geometry.js'
+import {shell,shells,tint,indexPicking} from './shells.js'
 import {surface} from '../materials/surface.js'
 import {pulmonaryNormals,soften,palette,veins,arteries,epicardial} from './geometry.js'
 export function createHeart(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
- renderer.localClippingEnabled=true
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-100,100,100,-100,.5,1000),root=new T.Group()
  scene.add(root,new T.HemisphereLight(0xfffaf4,0xc0adac,1.18))
  const lights=[[-2,4,4,0xffeee0,2.1],[4,2,1,0xaccbee,1.35],[-2,4,-3,0xffb7a4,2]]
@@ -20,14 +20,32 @@ export function createHeart(canvas){
  const dot=(p,r,c,id)=>{let o=mesh(new T.SphereGeometry(r,16,12),basic(c),id);o.position.copy(p);return o}
  const tube=(path,r,m,id)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),24,r,8),m,id)
  const align=pulmonaryNormals()
- for(let part of ct.parts){
-  const n=part.id%100,k=keys[n],cap=Math.floor(part.id/100)
-  if(n>=7&&n<=17)continue
-  let color=palette[k]??0xb9595a
-  const g=align(part,soften(geometry(part),cap?0:3))
-  if(n<=4||n>=18&&n<=24)morph(g)
-  const o=mesh(g,surface(cap?0xfe9985:color,!!cap),k)
-  surfaces.push({o,k,n,cap})
+ for(const part of ct.parts){
+  const n=part.id,k=keys[n]
+  const g=align(part,soften(geometry(part)))
+  const o=mesh(g,surface(palette[k]),k)
+  surfaces.push({o,k,n})
+ }
+ const bodies=new Map()
+ function bodyFor(key){
+  if(!bodies.has(key)){
+   const part=shells[key],g=shell(part)
+   morph(g)
+   const m=surface(key==='backing'?0x83515b:0xffffff)
+   m.vertexColors=key!=='backing'
+   const o=mesh(g,m,key)
+   indexPicking(o)
+   o.userData.labels=part.id
+   bodies.set(key,o)
+  }
+  return bodies.get(key)
+ }
+ function hitName(hit){
+  if(!hit)return
+  const labels=hit.object.userData.labels
+  if(!labels)return hit.object.name
+  const {a,b,c}=hit.face
+  return keys[labels[b]===labels[c]?labels[b]:labels[a]]
  }
  for(let i=1;i<=17;i++)if(i!==11)anchors[keys[i]]=pt(i)
  for(let i of [25,26,27,28,30,31,32,33,34,35])anchors[keys[i]]=pt(i)
@@ -72,7 +90,8 @@ export function createHeart(canvas){
  const arrow=(path,id,group,color)=>{
   let c=new T.CatmullRomCurve3(path)
   for(let j=0;j<2;j++){
-   let o=mesh(new T.ConeGeometry(1.7,5,12),basic(color),id)
+   let o=mesh(new T.ConeGeometry(1.55,4.7,24),basic(color),id)
+   o.material.transparent=true;o.material.depthWrite=false
    flows.push({c,o,group,j})
   }
  }
@@ -92,7 +111,7 @@ export function createHeart(canvas){
  }
  const presets={normal:{normal:[.32,.19,1],up:[0,1,0],point:[0,23,0],size:188},vessels:{normal:[.07,.23,1],up:[0,1,0],point:[-6,57,-12],size:148},veins:{normal:[.05,.14,-1],up:[0,1,0],point:[-10,9,-22],size:161},four:{...ct.sections.four,size:161},short:{...ct.sections.short,size:123},valves:{normal:[-.49,.85,.11],up:[-.12,.06,-1],point:[-12,9,-2],size:111},electric:{...ct.sections.four,size:166}}
  const state={mode:'four',id:'lv',focus:false,zoom:1,dx:0,dy:0,yaw:0,pitch:0}
- let current,plane,camR,camU,camF,w,h,cache,alive=[],prevMode
+ let current,camR,camU,camF,w,h,cache,alive=[],prevMode
  function setup(){
   let {id,mode,focus,yaw,pitch,dx,dy,zoom,layer}=state,pr=presets[mode==='vessels'&&layer==='veins'?'veins':mode]
   const vascular=mode==='vessels',returning=layer==='veins'
@@ -110,7 +129,7 @@ export function createHeart(canvas){
    }else if(heartSurface){size=91}
    else if(vascular){
     const box=new T.Box3()
-    for(let {o,k,cap,n} of surfaces)if(k===id&&!cap&&n>=25){o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox)}
+    for(let {o,k} of surfaces)if(k===id){o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox)}
     center=box.getCenter(new T.Vector3())
     size=Math.max(54,box.getSize(new T.Vector3()).length()*1.17)
     if(id==='rpa')n=V([.05,.54,-1]).normalize()
@@ -126,24 +145,27 @@ export function createHeart(canvas){
   camera.right=px*w/2;camera.left=-camera.right;camera.top=px*h/2;camera.bottom=-camera.top
   camera.updateProjectionMatrix();camera.updateMatrixWorld();lightGroup.quaternion.copy(camera.quaternion)
   const cut=(mode==='four'||mode==='short'||mode==='electric')&&!(focus&&valveIds.includes(id))
-  const info=ct.sections[mode==='short'?'short':'four']
-  plane=cut?new T.Plane().setFromNormalAndCoplanarPoint(V(info.normal).negate().normalize(),V(info.point)):null
   const hash=[mode,id,focus,layer].join('.')
   if(hash!==prevMode){
    prevMode=hash
-   for(const {o,k,n,cap} of surfaces){
+   const key=heartSurface?'backing':vascular?null:mode==='normal'?'exterior':mode==='short'?'short':mode==='valves'?'backing':'four'
+   for(const o of bodies.values())o.visible=false
+   if(key){
+    const o=bodyFor(key),m=o.material
+    o.visible=true
+    const faint=mode==='valves'||mode==='electric'
+    m.transparent=faint;m.opacity=mode==='valves'?.06:mode==='electric'?.22:1
+    m.side=faint?T.FrontSide:T.DoubleSide;m.depthWrite=!faint
+    if(key!=='backing')tint(o.geometry,shells[key],focus&&!faint?id:null)
+    m.needsUpdate=true
+   }
+   for(const {o,k} of surfaces){
     const vessel=(returning?veins:arteries).includes(k)
-    const faint=heartSurface?false:vascular?(!vessel||focus&&id!==k):mode==='valves'||mode==='electric'||(focus&&id!==k)
-    o.visible=cap?!!cut&&cap===(mode==='short'?2:1):!cut||n<=4||n>=18&&n<=24
-    if(mode==='valves'&&n>4)o.visible=false
-    if(cut&&mode==='short'&&n>4)o.visible=false
-    if(n===5||n===6)o.visible=false
-    if(vascular)o.visible=!cap&&(heartSurface?n<=4:vessel&&n>=25)
+    const faint=focus&&id!==k
+    o.visible=vascular&&!heartSurface&&vessel
     const m=o.material
-    m.clippingPlanes=cap||!plane?[]:[plane]
-    m.transparent=faint;m.opacity=faint?(vascular?(vessel?.115:.045):mode==='electric'?.22:mode==='valves'?.06:.12):1;m.depthWrite=!faint
+    m.transparent=faint;m.opacity=faint?.115:1;m.depthWrite=!faint
     m.side=faint?T.FrontSide:T.DoubleSide
-    m.color.set(cap?0xfe9985:heartSurface?0x83515b:palette[k]??0xb9595a)
     m.needsUpdate=true
    }
    for(let {i,id:vid,ring,leaves} of valves){
@@ -164,7 +186,7 @@ export function createHeart(canvas){
    renderer.setPixelRatio(dpr);renderer.setSize(w,h,false)
   }
   setup()
-  for(let {o} of surfaces)if(o.morphTargetInfluences){
+  for(const o of bodies.values())if(o.visible){
    o.morphTargetInfluences[0]=s.empty;o.morphTargetInfluences[1]=s.atrial
   }
   for(let o of coronary){o.morphTargetInfluences[0]=s.empty;o.morphTargetInfluences[1]=s.atrial}
@@ -186,21 +208,28 @@ export function createHeart(canvas){
    if(o.visible){
     let t=((group==='av'?(s.t+260)%800/440:(s.t-230)/230)+j*.5)%1
     o.position.copy(c.getPointAt(t));o.quaternion.setFromUnitVectors(axis,c.getTangentAt(t))
-    o.scale.setScalar(Math.min(s[group+'Angle'],t*9,(1-t)*9))
+    const blend=Math.min(s[group+'Angle'],t*6,(1-t)*6)
+    o.material.opacity=blend*blend*(3-2*blend)
+    o.scale.setScalar(.78+.22*o.material.opacity)
    }
   }
   for(const {curve,id,vein,o} of stream){
    o.visible=(state.mode==='normal'&&(id==='ao'||id==='pt')||state.mode==='vessels'&&state.layer!=='coronary'&&vein===(state.layer==='veins'))&&s.flow&&(!state.focus||id===state.id)&&(vein||!!s.sl)
    if(o.visible){
     const phase=(s.t-230)/230
-    const t=vein?s.t/800:id==='pt'?phase/.37:id==='rpa'||id==='lpa'?(phase-.37)/.63:phase
+    const t=vein?s.t/800:id==='pt'?phase/.55:id==='rpa'||id==='lpa'?(phase-.43)/.57:phase
     if(t<0||t>1){o.visible=false;continue}
     o.position.copy(curve.getPointAt(t));o.quaternion.setFromUnitVectors(axis,curve.getTangentAt(t))
-    o.scale.setScalar(Math.min(1,t*12,(1-t)*12))
+    const edge=Math.min(1,t*7,(1-t)*7)
+    o.material.opacity=edge*edge*(3-2*edge)
+    o.scale.setScalar(.78+.22*o.material.opacity)
     const p=o.position.clone().project(camera)
     ray.setFromCamera(p,camera)
-    const front=ray.intersectObjects(surfaces.filter(({o})=>o.visible&&!o.material.transparent).map(({o})=>o),false)[0]
-    if(front&&front.object.name!==id&&front.distance<camera.position.clone().sub(o.position).dot(camF))o.visible=false
+    const front=state.mode==='normal'?ray.intersectObject(bodies.get('exterior'),false)[0]:ray.intersectObjects(surfaces.filter(({o})=>o.visible&&!o.material.transparent).map(({o})=>o),false)[0]
+    if(front&&hitName(front)!==id&&front.distance<camera.position.clone().sub(o.position).dot(camF)){
+     const neighbor=['pt','rpa','lpa'].includes(id)&&['pt','rpa','lpa'].includes(hitName(front))
+     if(!neighbor)o.visible=false
+    }
    }
   }
   renderer.render(scene,camera)
@@ -208,17 +237,17 @@ export function createHeart(canvas){
  }
  function hit(x,y){
   ray.setFromCamera(new T.Vector2(x/w*2-1,1-y/h*2),camera)
-  return ray.intersectObjects(alive,false).find(a=>!a.object.material.clippingPlanes?.length||!plane||plane.distanceToPoint(a.point)>=-.02)
+  return ray.intersectObjects(alive,false)[0]
  }
  function project(id,test=true){
   if(!anchors[id])return null
-  let v=state.mode==='normal'&&id==='lv'?V([51,-18,31]):anchors[id].clone()
+  let v=state.mode==='normal'&&id==='lv'?V([57.28,-15.49,32.42]):anchors[id].clone()
   if(['lv','rv','la','ra','lad','rca'].includes(id))v=deform(v,current.empty,current.atrial)
   const p=v.clone().project(camera),x=(p.x+1)*w/2,y=(1-p.y)*h/2
   if(x<=4||x>=w-4||y<=4||y>=h-4)return null
   const nearest=test?hit(x,y):null
-  const hidden=nearest&&nearest.object.name!==id&&nearest.distance<camera.position.clone().sub(v).dot(camF)-3
+  const hidden=nearest&&hitName(nearest)!==id&&nearest.distance<camera.position.clone().sub(v).dot(camF)-3
   return {x,y,hidden:!!hidden}
  }
- return {root,state,render,project,pick:(x,y)=>hit(x,y)?.object.name,orientation:()=>[camR.x,camU.x,camF.x]}
+ return {root,state,render,project,pick:(x,y)=>hitName(hit(x,y)),orientation:()=>[camR.x,camU.x,camF.x]}
 }
