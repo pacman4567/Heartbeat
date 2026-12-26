@@ -1,0 +1,545 @@
+{
+  "lad": {
+    "en":"Anterior interventricular artery","fa":"سرخرگ بین‌بطنی قدامی","la":"Ramus interventricularis anterior",
+    "aliases":["LAD","left anterior descending","نزولی قدامی چپ","کرونر"],
+    "description":{"fa":"این شاخهٔ سرخرگ کرونری چپ در شیار جلویی بین دو بطن به سوی نوک قلب می‌رود. مسیر روی سطح قلب تقریبی است.","en":"This branch of the left coronary artery runs down the anterior groove between the ventricles toward the apex. The surface course is illustrative."},
+    "evidence":"schematic","mesh":null,"next":[]
+  },
+  "rca": {
+    "en":"Right coronary artery","fa":"سرخرگ کرونری راست","la":"Arteria coronaria dextra",
+    "aliases":["RCA","right coronary","اکلیلی راست"],
+    "description":{"fa":"سرخرگ کرونری راست در شیار میان دهلیز و بطن راست پیش می‌رود. این نما بخشی از مسیر آن و شاخه‌های سطحی را به‌صورت تقریبی نشان می‌دهد.","en":"The right coronary artery follows the groove between the right atrium and ventricle. This teaching overlay shows part of its course and surface branches."},
+    "evidence":"schematic","mesh":null,"next":[]
+  },
+  "lv": {
+    "en": "Left ventricle",
+    "fa": "بطن چپ",
+    "la": "Ventriculus sinister",
+    "aliases": [
+      "LV",
+      "بطن سمت چپ"
+    ],
+    "description": {
+      "en": "The left ventricle pumps oxygen-rich blood through the aortic valve to the body.",
+      "fa": "بطن چپ خون پر‌اکسیژن را از دریچهٔ آئورت به سوی بدن می‌راند."
+    },
+    "next": [
+      "av"
+    ],
+    "evidence": "ct",
+    "mesh": 1
+  },
+  "rv": {
+    "en": "Right ventricle",
+    "fa": "بطن راست",
+    "la": "Ventriculus dexter",
+    "aliases": [
+      "RV",
+      "بطن سمت راست"
+    ],
+    "description": {
+      "en": "The right ventricle pumps oxygen-poor blood through the pulmonary valve toward the lungs.",
+      "fa": "بطن راست خون کم‌اکسیژن را از دریچهٔ ریوی به سوی شش‌ها می‌راند."
+    },
+    "next": [
+      "pv"
+    ],
+    "evidence": "ct",
+    "mesh": 2
+  },
+  "la": {
+    "en": "Left atrium",
+    "fa": "دهلیز چپ",
+    "la": "Atrium sinistrum",
+    "aliases": [
+      "LA",
+      "دهلیز سمت چپ"
+    ],
+    "description": {
+      "en": "The left atrium receives blood from the pulmonary veins. Blood enters the left ventricle when the mitral valve opens.",
+      "fa": "دهلیز چپ خون را از سیاهرگ‌های ریوی می‌گیرد. وقتی دریچهٔ میترال باز می‌شود، خون به بطن چپ می‌ریزد."
+    },
+    "next": [
+      "mv"
+    ],
+    "evidence": "ct",
+    "mesh": 3
+  },
+  "ra": {
+    "en": "Right atrium",
+    "fa": "دهلیز راست",
+    "la": "Atrium dextrum",
+    "aliases": [
+      "RA",
+      "دهلیز سمت راست"
+    ],
+    "description": {
+      "en": "The right atrium receives blood from the venae cavae. Blood enters the right ventricle when the tricuspid valve opens.",
+      "fa": "دهلیز راست خون را از بزرگ‌سیاهرگ‌ها می‌گیرد. وقتی دریچهٔ سه‌لختی باز می‌شود، خون به بطن راست می‌ریزد."
+    },
+    "next": [
+      "tv"
+    ],
+    "evidence": "ct",
+    "mesh": 4
+  },
+  "ao": {
+    "en": "Aorta",
+    "fa": "آئورت",
+    "la": "Aorta",
+    "aliases": [
+      "Ao",
+      "aortic root",
+      "سرخرگ آئورت",
+      "آئورت صعودی",
+      "آئورت بالارو",
+      "آورت"
+    ],
+    "description": {
+      "en": "The aorta carries blood from the left ventricle to the body. The scan shows only the portion near the heart.",
+      "fa": "آئورت خون را از بطن چپ به بدن می‌برد. در این اسکن فقط بخش نزدیک به قلب را می‌بینید."
+    },
+    "next": [
+      "body"
+    ],
+    "evidence": "ct",
+    "mesh": 5
+  },
+  "pt": {
+    "en": "Pulmonary trunk",
+    "fa": "تنهٔ ریوی",
+    "la": "Truncus pulmonalis",
+    "aliases": [
+      "main pulmonary artery",
+      "MPA",
+      "PA",
+      "تنه ریوی",
+      "تنهٔ سرخرگ ریوی",
+      "شریان ریوی اصلی",
+      "سرخرگ ریوی"
+    ],
+    "description": {
+      "en": "The pulmonary trunk leaves the right ventricle and divides into the right and left pulmonary arteries.",
+      "fa": "تنهٔ ریوی از بطن راست خارج می‌شود و به دو سرخرگ ریوی راست و چپ تقسیم می‌شود."
+    },
+    "next": [
+      "rpa",
+      "lpa"
+    ],
+    "evidence": "ct",
+    "mesh": 6
+  },
+  "mv": {
+    "en": "Mitral valve",
+    "fa": "دریچهٔ میترال",
+    "la": "Valva atrioventricularis sinistra",
+    "aliases": [
+      "MV",
+      "left atrioventricular valve",
+      "bicuspid valve",
+      "valva mitralis",
+      "دریچه میترال",
+      "دولختی",
+      "دو لختی",
+      "دریچهٔ دهلیزی‌بطنی چپ"
+    ],
+    "description": {
+      "en": "This valve lets blood pass from the left atrium to the left ventricle. Its leaflets meet to prevent backflow during ventricular contraction.",
+      "fa": "خون از این دریچه از دهلیز چپ به بطن چپ می‌رود. هنگام انقباض بطن، لت‌های دریچه به هم می‌رسند تا خون به دهلیز برنگردد."
+    },
+    "next": [
+      "lv"
+    ],
+    "evidence": "plane",
+    "mesh": 7
+  },
+  "tv": {
+    "en": "Tricuspid valve",
+    "fa": "دریچهٔ سه‌لختی",
+    "la": "Valva atrioventricularis dextra",
+    "aliases": [
+      "TV",
+      "right atrioventricular valve",
+      "valva tricuspidalis",
+      "دریچه سه لختی",
+      "سه‌لتی",
+      "تریکوسپید",
+      "دریچهٔ دهلیزی‌بطنی راست"
+    ],
+    "description": {
+      "en": "This valve lets blood pass from the right atrium to the right ventricle. It closes as the ventricle contracts.",
+      "fa": "این دریچه راه عبور خون از دهلیز راست به بطن راست است. با انقباض بطن، دریچه بسته می‌شود."
+    },
+    "next": [
+      "rv"
+    ],
+    "evidence": "plane",
+    "mesh": 8
+  },
+  "av": {
+    "en": "Aortic valve",
+    "fa": "دریچهٔ آئورت",
+    "la": "Valva aortae",
+    "aliases": [
+      "AV",
+      "AoV",
+      "aortic semilunar valve",
+      "دریچه آئورت",
+      "آئورتی",
+      "سینی آئورتی",
+      "دریچه آورت"
+    ],
+    "description": {
+      "en": "The valve opens when left ventricular pressure exceeds aortic pressure. It closes to prevent blood from returning to the ventricle.",
+      "fa": "وقتی فشار بطن چپ از فشار آئورت بیشتر می‌شود، این دریچه باز می‌شود. بسته‌شدن آن جلوی بازگشت خون به بطن را می‌گیرد."
+    },
+    "next": [
+      "ao"
+    ],
+    "evidence": "plane",
+    "mesh": 9
+  },
+  "pv": {
+    "en": "Pulmonary valve",
+    "fa": "دریچهٔ ریوی",
+    "la": "Valva trunci pulmonalis",
+    "aliases": [
+      "PV",
+      "pulmonic valve",
+      "pulmonary semilunar valve",
+      "دریچه ریوی",
+      "سینی ریوی",
+      "دریچهٔ ششی"
+    ],
+    "description": {
+      "en": "This valve opens as the right ventricle ejects blood into the pulmonary trunk. It closes to prevent backflow.",
+      "fa": "بطن راست با باز شدن این دریچه خون را به تنهٔ ریوی می‌راند. بسته‌شدن دریچه جلوی بازگشت خون را می‌گیرد."
+    },
+    "next": [
+      "pt"
+    ],
+    "evidence": "plane",
+    "mesh": 10
+  },
+  "lspv": {
+    "en": "Left superior pulmonary vein",
+    "fa": "سیاهرگ ریوی بالایی چپ",
+    "la": "Vena pulmonalis sinistra superior",
+    "aliases": [
+      "LSPV",
+      "ورید ریوی فوقانی چپ",
+      "سیاهرگ ششی بالایی چپ"
+    ],
+    "description": {
+      "en": "This is the superior opening where oxygen-rich blood from the left lung enters the left atrium.",
+      "fa": "خون پر‌اکسیژن شش چپ از این دهانهٔ بالایی وارد دهلیز چپ می‌شود."
+    },
+    "next": [
+      "la"
+    ],
+    "evidence": "inlet",
+    "mesh": 12
+  },
+  "lipv": {
+    "en": "Left inferior pulmonary vein",
+    "fa": "سیاهرگ ریوی پایینی چپ",
+    "la": "Vena pulmonalis sinistra inferior",
+    "aliases": [
+      "LIPV",
+      "ورید ریوی تحتانی چپ",
+      "سیاهرگ ششی پایینی چپ"
+    ],
+    "description": {
+      "en": "This is the inferior opening where oxygen-rich blood from the left lung enters the left atrium.",
+      "fa": "خون پر‌اکسیژن شش چپ از این دهانهٔ پایینی وارد دهلیز چپ می‌شود."
+    },
+    "next": [
+      "la"
+    ],
+    "evidence": "inlet",
+    "mesh": 13
+  },
+  "ripv": {
+    "en": "Right inferior pulmonary vein",
+    "fa": "سیاهرگ ریوی پایینی راست",
+    "la": "Vena pulmonalis dextra inferior",
+    "aliases": [
+      "RIPV",
+      "ورید ریوی تحتانی راست",
+      "سیاهرگ ششی پایینی راست"
+    ],
+    "description": {
+      "en": "This is the inferior opening where oxygen-rich blood from the right lung enters the left atrium.",
+      "fa": "خون پر‌اکسیژن شش راست از این دهانهٔ پایینی وارد دهلیز چپ می‌شود."
+    },
+    "next": [
+      "la"
+    ],
+    "evidence": "inlet",
+    "mesh": 14
+  },
+  "rspv": {
+    "en": "Right superior pulmonary vein",
+    "fa": "سیاهرگ ریوی بالایی راست",
+    "la": "Vena pulmonalis dextra superior",
+    "aliases": [
+      "RSPV",
+      "ورید ریوی فوقانی راست",
+      "سیاهرگ ششی بالایی راست"
+    ],
+    "description": {
+      "en": "This is the superior opening where oxygen-rich blood from the right lung enters the left atrium.",
+      "fa": "خون پر‌اکسیژن شش راست از این دهانهٔ بالایی وارد دهلیز چپ می‌شود."
+    },
+    "next": [
+      "la"
+    ],
+    "evidence": "inlet",
+    "mesh": 15
+  },
+  "svc": {
+    "en": "Superior vena cava",
+    "fa": "بزرگ‌سیاهرگ زبرین",
+    "la": "Vena cava superior",
+    "aliases": [
+      "SVC",
+      "ورید اجوف فوقانی",
+      "بزرگ سیاهرگ بالایی",
+      "بزرگ‌سیاهرگ بالایی"
+    ],
+    "description": {
+      "en": "Blood from the upper body returns to the right atrium through this opening.",
+      "fa": "خون بخش بالایی بدن از این دهانه به دهلیز راست بازمی‌گردد."
+    },
+    "next": [
+      "ra"
+    ],
+    "evidence": "inlet",
+    "mesh": 16
+  },
+  "ivc": {
+    "en": "Inferior vena cava",
+    "fa": "بزرگ‌سیاهرگ زیرین",
+    "la": "Vena cava inferior",
+    "aliases": [
+      "IVC",
+      "ورید اجوف تحتانی",
+      "بزرگ سیاهرگ پایینی",
+      "بزرگ‌سیاهرگ پایینی"
+    ],
+    "description": {
+      "en": "Blood from the lower body returns to the right atrium through this opening.",
+      "fa": "خون بخش پایینی بدن از این دهانه به دهلیز راست بازمی‌گردد."
+    },
+    "next": [
+      "ra"
+    ],
+    "evidence": "inlet",
+    "mesh": 17
+  },
+  "rpa": {
+    "en": "Right pulmonary artery",
+    "fa": "سرخرگ ریوی راست",
+    "la": "Arteria pulmonalis dextra",
+    "aliases": [
+      "RPA",
+      "شریان ریوی راست",
+      "سرخرگ ششی راست"
+    ],
+    "description": {
+      "en": "This branch passes behind the ascending aorta on its way to the right lung. Its course here is schematic.",
+      "fa": "این شاخه در راه شش راست از پشت آئورت صعودی می‌گذرد. مسیر شاخه در اینجا شماتیک است."
+    },
+    "next": [
+      "lungs"
+    ],
+    "evidence": "schematic",
+    "mesh": null
+  },
+  "lpa": {
+    "en": "Left pulmonary artery",
+    "fa": "سرخرگ ریوی چپ",
+    "la": "Arteria pulmonalis sinistra",
+    "aliases": [
+      "LPA",
+      "شریان ریوی چپ",
+      "سرخرگ ششی چپ"
+    ],
+    "description": {
+      "en": "This branch carries oxygen-poor blood to the left lung. Its course here is schematic.",
+      "fa": "این شاخه خون کم‌اکسیژن را به شش چپ می‌برد. مسیر شاخه در اینجا شماتیک است."
+    },
+    "next": [
+      "lungs"
+    ],
+    "evidence": "schematic",
+    "mesh": null
+  },
+  "lungs": {
+    "en": "Lungs",
+    "fa": "شش‌ها",
+    "la": "Pulmones",
+    "aliases": [
+      "lung",
+      "ریه‌ها",
+      "ریه",
+      "شش"
+    ],
+    "description": {
+      "en": "In the lungs, blood takes up oxygen and releases carbon dioxide. The pulmonary veins carry it back to the left atrium.",
+      "fa": "خون در شش‌ها اکسیژن می‌گیرد و دی‌اکسید کربن آزاد می‌کند. سیاهرگ‌های ریوی آن را به دهلیز چپ برمی‌گردانند."
+    },
+    "next": [
+      "lspv",
+      "lipv",
+      "rspv",
+      "ripv"
+    ],
+    "evidence": "off",
+    "mesh": null
+  },
+  "body": {
+    "en": "Body",
+    "fa": "بدن",
+    "la": "Corpus humanum",
+    "aliases": [
+      "human body",
+      "systemic circulation",
+      "گردش خون بزرگ",
+      "بافت‌های بدن"
+    ],
+    "description": {
+      "en": "Body tissues take up oxygen from the blood. The venae cavae return oxygen-poor blood to the right atrium.",
+      "fa": "بافت‌های بدن از خون اکسیژن می‌گیرند. بزرگ‌سیاهرگ‌ها خون کم‌اکسیژن را به دهلیز راست برمی‌گردانند."
+    },
+    "next": [
+      "svc",
+      "ivc"
+    ],
+    "evidence": "off",
+    "mesh": null
+  },
+  "sa": {
+    "en": "Sinoatrial node",
+    "fa": "گره سینوسی",
+    "la": "Nodus sinuatrialis",
+    "aliases": [
+      "SA",
+      "SAN",
+      "sinuatrial node",
+      "sinu-atrial node",
+      "sinus node",
+      "pacemaker",
+      "گره سینوسی‌دهلیزی",
+      "ضربان‌ساز"
+    ],
+    "description": {
+      "en": "The sinus node near the superior vena cava starts the normal heartbeat. Activation spreads across the atrial muscle.",
+      "fa": "گره سینوسی نزدیک دهانهٔ بزرگ‌سیاهرگ زبرین، ضربان طبیعی قلب را آغاز می‌کند. پیام در عضلهٔ دهلیزها پخش می‌شود."
+    },
+    "next": [
+      "avn"
+    ],
+    "evidence": "schematic",
+    "mesh": null
+  },
+  "avn": {
+    "en": "Atrioventricular node",
+    "fa": "گره دهلیزی‌بطنی",
+    "la": "Nodus atrioventricularis",
+    "aliases": [
+      "AV node",
+      "AVN",
+      "گره دهلیزی بطنی",
+      "گره AV"
+    ],
+    "description": {
+      "en": "Conduction slows at this node, giving the atria time to contract before the ventricles.",
+      "fa": "هدایت پیام در این گره کند می‌شود. به این ترتیب دهلیزها فرصت دارند پیش از بطن‌ها منقبض شوند."
+    },
+    "next": [
+      "his"
+    ],
+    "evidence": "schematic",
+    "mesh": null
+  },
+  "his": {
+    "en": "Bundle of His",
+    "fa": "دستهٔ هیس",
+    "la": "Fasciculus atrioventricularis",
+    "aliases": [
+      "His bundle",
+      "atrioventricular bundle",
+      "دسته هیس",
+      "دستهٔ دهلیزی‌بطنی"
+    ],
+    "description": {
+      "en": "The bundle carries the impulse from the atrioventricular node to the right and left bundle branches.",
+      "fa": "دستهٔ هیس پیام را از گره دهلیزی‌بطنی به شاخه‌های راست و چپ می‌رساند."
+    },
+    "next": [
+      "rbb",
+      "lbb"
+    ],
+    "evidence": "schematic",
+    "mesh": null
+  },
+  "rbb": {
+    "en": "Right bundle branch",
+    "fa": "شاخهٔ راست هیس",
+    "la": "Crus dextrum fasciculi atrioventricularis",
+    "aliases": [
+      "RBB",
+      "شاخه راست دسته هیس",
+      "شاخهٔ راست دستهٔ هیس"
+    ],
+    "description": {
+      "en": "This branch conducts the impulse along the septum toward the right ventricle.",
+      "fa": "این شاخه پیام را در امتداد تیغهٔ بین دو بطن به سوی بطن راست هدایت می‌کند."
+    },
+    "next": [
+      "purk"
+    ],
+    "evidence": "schematic",
+    "mesh": null
+  },
+  "lbb": {
+    "en": "Left bundle branch",
+    "fa": "شاخهٔ چپ هیس",
+    "la": "Crus sinistrum fasciculi atrioventricularis",
+    "aliases": [
+      "LBB",
+      "شاخه چپ دسته هیس",
+      "شاخهٔ چپ دستهٔ هیس"
+    ],
+    "description": {
+      "en": "This branch spreads along the left side of the septum to carry the impulse through the left ventricle.",
+      "fa": "این شاخه در سمت چپ تیغهٔ بین دو بطن منشعب می‌شود و پیام را در بطن چپ پخش می‌کند."
+    },
+    "next": [
+      "purk"
+    ],
+    "evidence": "schematic",
+    "mesh": null
+  },
+  "purk": {
+    "en": "Purkinje fibers",
+    "fa": "رشته‌های پورکینژ",
+    "la": "Rami subendocardiales",
+    "aliases": [
+      "Purkinje fibres",
+      "subendocardial branches",
+      "Purkinje network",
+      "فیبرهای پورکینژ",
+      "پورکنژ",
+      "پورکینژه"
+    ],
+    "description": {
+      "en": "These fibers rapidly distribute the impulse through the ventricles, helping the muscle contract in a coordinated way.",
+      "fa": "این رشته‌ها پیام را به‌سرعت در بطن‌ها پخش می‌کنند تا عضلهٔ بطن‌ها هماهنگ منقبض شود."
+    },
+    "next": [],
+    "evidence": "schematic",
+    "mesh": null
+  }
+}

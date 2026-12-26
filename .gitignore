@@ -1,0 +1,10 @@
+node_modules
+raw/
+.venv/
+baseline/
+outputs/
+scratch/
+.DS_Store
+__pycache__/
+*.pyc
+dist/

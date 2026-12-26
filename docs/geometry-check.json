@@ -1,0 +1,33 @@
+{
+  "case": "18",
+  "units": "mm",
+  "faceCount": 193920,
+  "degenerateFaceCount": 0,
+  "pairs": [
+    {
+      "first": 5,
+      "second": 6,
+      "compared": 461,
+      "properIntersections": 0
+    },
+    {
+      "first": 25,
+      "second": 26,
+      "compared": 0,
+      "properIntersections": 0
+    },
+    {
+      "first": 25,
+      "second": 27,
+      "compared": 0,
+      "properIntersections": 0
+    },
+    {
+      "first": 25,
+      "second": 28,
+      "compared": 0,
+      "properIntersections": 0
+    }
+  ],
+  "scope": "CT roots 5 and 6, reconstructed aorta 25 against pulmonary trunk 26 and branches 27 and 28. Strict transverse intersections only. Excludes contact, coplanar overlap and moving geometry."
+}

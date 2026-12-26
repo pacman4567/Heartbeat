@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="Pac-Man"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ضربان قلب</title><style>%%CSS%%</style></head>
+<body>
+<header>
+<div id="languages" dir="ltr"><button data-lang="fa" lang="fa">فارسی</button><button data-lang="en" lang="en">EN</button></div>
+<h1><svg width="34" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 42 38" aria-hidden="true"><path d="M5 16C1 6 13 0 21 9C31-1 44 8 37 19Q33 26 21 34Q14 29 10 25"/><path d="M2 20H13L17 14L21 26L26 16L29 20H34"/></svg><span data-t="title"></span></h1>
+<div id="util"><button id="guide" data-i="help"></button><button id="full" data-i="expand"></button></div>
+</header>
+<main>
+<section id="viewer">
+<nav id="views"></nav>
+<div id="layers" hidden><button data-layer="arteries" data-t="arteries"></button><button data-layer="veins" data-t="veins"></button><button data-layer="coronary" data-t="coronary"></button></div>
+<div id="stage">
+<canvas id="heart" width="800" height="680" tabindex="0"></canvas>
+<div id="fallback" hidden><img width="720" height="680" src="%%STILL%%"><p data-t="fallback"></p></div>
+<svg id="leaders" width="800" height="680" aria-hidden="true"></svg>
+<div id="tags"></div>
+<div id="orient" dir="ltr"><b id="r"></b><b id="l"></b></div>
+<div id="loading" role="status">در حال ساخت نمای قلب…</div>
+</div>
+<div id="tools">
+<div><button id="pick" data-i="tag"><span data-t="anatomy"></span></button><button id="flow" data-i="flow"></button><button id="names" data-i="eye"></button></div>
+<div dir="ltr"><button id="reset" data-i="home"></button><button id="pan" data-i="pan"></button><button id="out" data-i="minus"></button><span id="zoomVal">100%</span><button id="in" data-i="plus"></button></div>
+</div>
+</section>
+<section id="transport">
+<div id="caption"><button id="phaseBtn"><span id="phase"></span><span id="caret"></span></button><bdi id="time" dir="ltr"></bdi></div>
+<div id="strip">
+<div class="commands" dir="ltr"><button id="prev" data-i="next"></button><button id="play"></button><button id="next" data-i="prev"></button></div>
+<div id="scrub" dir="ltr">
+<canvas width="600" height="100" id="ecg" aria-hidden="true"></canvas>
+<input type="range" dir="ltr" id="seek" min="0" max="800" step="1" value="205">
+</div>
+<label id="speedBox"><span data-t="speed"></span><select id="speed" dir="ltr"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select></label>
+</div>
+<div id="more"><div id="waves" dir="ltr"><button>P</button><button>QRS</button><button>T</button></div><div><button id="phaseList" data-t="phaseNames"></button><button id="charts" data-t="charts"></button><button id="route" data-t="route"></button></div></div>
+</section>
+<aside id="inspector">
+<div id="selected">
+<div class="between"><span id="evidence"></span><button id="restore" data-i="close"></button></div>
+<h2 id="name"></h2><p id="desc"></p>
+<div class="between" id="focusRow"><button id="refocus" data-t="focus"></button><button id="dictionary" data-t="all"></button></div>
+</div>
+<div class="lesson"><div class="between"><h3 data-t="now"></h3><span data-t="simulation"></span></div>
+<p id="narrative"></p><dl id="status"></dl></div>
+<div id="legend"></div>
+</aside>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+<div class="sheetHead"><h2 id="heading"></h2><button id="swap"></button><button id="dismiss" data-i="close"></button></div>
+<section id="searchPage"><label for="search" data-t="find"></label><input id="search" type="search" autocomplete="off"><div id="results"></div></section>
+<section id="phasePage"><p id="info"></p><div id="six"></div></section>
+<section id="chartPage"><p data-t="axis"></p><div id="plots"></div><div class="chartStrip"><button id="chartPlay"></button><label for="scrub2" data-t="time"></label><bdi id="t2" dir="ltr"></bdi><input dir="ltr" id="scrub2" type="range" min="0" max="800" value="205"></div></section>
+<section id="guidePage"></section>
+<section id="routePage"></section>
+</dialog><div class="assist" role="status" id="announce"></div>
+<script>%%JS%%</script></body></html>
