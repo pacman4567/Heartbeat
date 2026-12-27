@@ -1,0 +1,9 @@
+models/
+docs/
+licenses/
+*.md
+*.html
+package-lock.json
+.github/
+materials/heartbeat.css
+translations/anatomy.json

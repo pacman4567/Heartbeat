@@ -8,3 +8,10 @@ scratch/
 __pycache__/
 *.pyc
 dist/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+!.env.example
+release/

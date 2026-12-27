@@ -1,21 +1,34 @@
 {
-  "type": "module",
+  "name": "heartbeat",
+  "description": "Offline 3D heart explorer with synchronized cardiac cycle charts in Persian and English",
+  "author": "Pac-Man",
   "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/check.mjs && node tests/qa.mjs",
     "model": "node export.mjs",
+    "guide": "node preparation/guide.mjs",
     "geometry": "node tests/geometry.mjs && node tests/shells.mjs",
-    "guide": "node preparation/guide.mjs"
+    "test": "node tests/docs.mjs && node tests/check.mjs && node tests/qa.mjs",
+    "verify": "npm run format:check && npm run bundle && npm run geometry && npm test",
+    "preview": "node tests/view.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "bundle": "npm run build && npm run model && node scripts/bundle.mjs"
   },
   "dependencies": {
-    "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/vazirmatn": "^5.3.1",
-    "esbuild": "^0.28.2",
-    "forma-3d": "^0.4.6",
-    "playwright": "^1.66.1",
     "three": "^0.188.0"
   },
-  "name": "heartbeat",
-  "author": "Pac-Man"
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "^0.28.2",
+    "forma-3d": "0.4.6",
+    "playwright": "^1.66.1",
+    "prettier": "3.6.2"
+  }
 }
